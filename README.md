@@ -35,11 +35,15 @@ Unlike an in-memory demonstration, the application stores its data in a local **
 
 ### Customer experience
 
+- Browse the product catalogue before creating an account or logging in.
 - Account registration and login with persistent user records.
-- Product catalogue with name/category search, category filtering, and ascending price sorting.
-- Shopping cart with quantity updates and item removal.
+- Product catalogue with multi-word name/category/ID search, category filtering, price-range filtering, and ascending price sorting.
+- Low-stock and out-of-stock labels, plus average customer ratings.
+- Shopping cart with quantity updates, item removal, and automatic saving between sessions.
+- A persistent wishlist for products to revisit later.
+- Customer product ratings (1-5); each customer can update their rating.
 - Checkout with stock validation and a detailed order summary.
-- Personal order history, including purchased item and price snapshots.
+- Personal order history, including purchased item and price snapshots, with text receipt export.
 
 ### Store and inventory management
 
@@ -198,6 +202,14 @@ sqlite_online_store/
 ```
 
 The SQLite database (`store.db`) is created in the application's **current working directory** the first time the program runs. It is intentionally excluded from version control.
+
+## Viewing products and shopping
+
+1. Run the application from the project directory.
+2. Choose **Browse products** at the welcome menu to view available items without an account. Products marked `LOW` have fewer than five units; `OUT` means no stock. Ratings show the average and number of ratings, or `New` if unrated.
+3. To add items to a cart, create an account or log in, then choose **Add product to cart**. The cart is saved to your account when you make changes and restored the next time you log in.
+4. Use **Search catalogue** for one or more words or a product ID, or filter by category or price range.
+5. In **Order history / receipts**, choose to export a receipt. Text receipts are written to the `receipts` folder under the application's current working directory.
 
 ## Getting started
 
